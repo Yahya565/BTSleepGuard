@@ -33,9 +33,10 @@ It's a tiny native background program (~190 KB) that macOS wakes only when somet
 
 | Event | What it does |
 |---|---|
-| Mac is about to sleep | Starts the "asleep" window and disconnects your headphones if they're still connected |
-| Any Bluetooth device connects | If the Mac is asleep and it's one of your headphones, disconnects it immediately |
-| Display turns on (you open the lid) | Ends the "asleep" window |
+| Mac is about to sleep | Disconnects your headphones if they're still connected |
+| Any Bluetooth device connects | If it's one of your headphones and the Mac isn't fully awake, disconnects it immediately |
+
+Whether the Mac is fully awake is read live from macOS at the moment of each connection (its power "system capabilities" include graphics only in a real wake), so there's no saved state that can get out of sync.
 
 - **Dark wakes / Power Nap** (the Mac briefly waking with the screen off) count as asleep, so connections during those are caught too.
 - **Screen off while you're using the Mac** (idle display sleep) doesn't count, so listening with the screen off still works.
